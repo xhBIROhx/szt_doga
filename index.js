@@ -9,6 +9,14 @@ let lista = beolvasas();
 lista.push(await maiidojaras());
 console.table(lista);
 
+let max = lista[0];
+lista.splice(1).forEach((element) => {
+    if (element.maxT > max.maxT) {
+        max = element
+    }
+});
+console.log("legmelegebb nap: "+ max.toString())
+
 function beolvasas() {
     let list = [];
     const lines = fs.readFileSync('idojaras.csv').toString().split('\r\n').slice(1);
